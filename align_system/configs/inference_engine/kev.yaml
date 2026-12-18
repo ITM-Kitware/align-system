@@ -1,0 +1,7 @@
+_target_: align_system.algorithms.kev_inference_engine.KevDecisionInferenceEngine
+
+model_name: jaredpalmer/kev-8b
+revision: null
+device: auto
+model_kwargs:
+  dtype: bfloat16

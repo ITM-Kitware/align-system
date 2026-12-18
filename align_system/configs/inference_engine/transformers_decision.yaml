@@ -1,0 +1,5 @@
+_target_: align_system.algorithms.transformers_decision_inference_engine.TransformersDecisionInferenceEngine
+
+model_name: ???
+revision: null
+device: auto

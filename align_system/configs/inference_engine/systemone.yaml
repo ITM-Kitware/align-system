@@ -1,0 +1,6 @@
+_target_: align_system.algorithms.systemone_inference_engine.SystemOneDecisionInferenceEngine
+
+model_name: ???
+base_url: http://localhost:8000
+api_key: local
+timeout: null
