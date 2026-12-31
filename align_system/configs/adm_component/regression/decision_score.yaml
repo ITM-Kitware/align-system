@@ -1,0 +1,18 @@
+_target_: align_system.algorithms.decision_model_adm_component.DecisionScoreADMComponent
+
+decision_inference_engine: ${ref:adm.decision_inference_engine}
+scenario_description_template:
+  _target_: align_system.prompt_engineering.decision_prompts.DecisionScenarioDescription
+  scenario_description_template: ${ref:adm.scenario_description_template}
+prompt_template:
+  _target_: align_system.prompt_engineering.decision_prompts.DecisionScorePrompt
+system_prompt_template:
+  _target_: align_system.prompt_engineering.decision_prompts.DecisionScoreSystemPrompt
+attributes: ${ref:adm.attribute_definitions}
+score_levels:
+  - {value: 0.0, label: very low}
+  - {value: 0.25, label: low}
+  - {value: 0.5, label: middle}
+  - {value: 0.75, label: high}
+  - {value: 1.0, label: very high}
+score_levels_by_kdma: {}

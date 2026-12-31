@@ -18,7 +18,8 @@ dependencies = [
     "rouge-score>=0.1.2",
     "scikit-learn>=1.7.2",
     "swagger-client==0.6.2",
-    "transformers>=4.56.0,<5", # Pinned to be compatible with vllm 0.19.0
+    "transformers>=4.56.0,<5; python_version < '3.11'",
+    "transformers>=5.23.0,<6; python_version >= '3.11'", # DecisionPipeline
     "ubelt>=1.4.1",
     "setuptools-scm>=8.0,<9",
     "vllm>=0.19.0",
@@ -27,9 +28,19 @@ dependencies = [
 ]
 
 [tool.uv.sources]
+kev = { git = "https://github.com/jaredpalmer/kev.git", rev = "c81e69a95987f5bc66e42914492c4e1da675b98e" }
 swagger-client = { git = "https://github.com/NextCenturyCorporation/itm-evaluation-client.git", rev = "e8757ed0474447cf1ce8b8da7581c19a3227c0e4" }
 
 [dependency-groups]
+flide = [
+    "flide>=0.2.6.post1,<0.3; python_version >= '3.11'",
+]
+systemone = [
+    "typesafe-sdk>=0.7.6,<0.8; python_version >= '3.11'",
+]
+kev = [
+    "kev; python_version >= '3.12'",
+]
 openai = [
     "openai>=2.15.0,<3.0.0",
     "httpx>=0.28.1,<0.29.0",
@@ -52,6 +63,14 @@ run_align_system = "align_system.cli.run_align_system:main"
 
 [tool.uv]
 find-links = ["https://download.pytorch.org/whl/cu118"]
+
+# Kev's training environment pins torch<2.9, which conflicts with vLLM.
+# Only the checkpoint and inference modules are used here.
+[[tool.uv.dependency-metadata]]
+name = "kev"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+requires-dist = ["torch>=2.6", "transformers>=5.17,<6", "peft>=0.21", "pydantic>=2.9"]
 
 [build-system]
 requires = ["uv_build>=0.7.2,<0.8"]

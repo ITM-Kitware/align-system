@@ -1,0 +1,6 @@
+*
+!.gitignore
+
+!input_output.json
+!raw_align_system.log
+!raw_align_system.log.*.diff

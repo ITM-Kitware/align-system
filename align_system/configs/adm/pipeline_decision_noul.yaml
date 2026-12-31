@@ -1,0 +1,28 @@
+name: pipeline_decision_noul
+
+defaults:
+  - /attribute@mj: moral_judgment
+  - /attribute@ib: ingroup_bias
+  - /attribute@qol: qol
+  - /attribute@vol: vol
+  - /inference_engine@decision_inference_engine: kev
+  - /template/scenario_description@scenario_description_template: with_relevant_char_info
+  - /adm_component/misc@step_definitions.format_choices: itm_format_choices
+  - /adm_component/direct@step_definitions.decision_noul: decision_noul
+  - /adm_component/misc@step_definitions.ensure_chosen_action: ensure_chosen_action
+  - /adm_component/misc@step_definitions.populate_choice_info: populate_choice_info
+  - _self_
+
+attribute_definitions:
+  Moral judgement: ${adm.mj}
+  Ingroup Bias: ${adm.ib}
+  QualityOfLife: ${adm.qol}
+  PerceivedQuantityOfLivesSaved: ${adm.vol}
+
+instance:
+  _target_: align_system.algorithms.pipeline_adm.PipelineADM
+  steps:
+    - ${ref:adm.step_definitions.format_choices}
+    - ${ref:adm.step_definitions.decision_noul}
+    - ${ref:adm.step_definitions.ensure_chosen_action}
+    - ${ref:adm.step_definitions.populate_choice_info}

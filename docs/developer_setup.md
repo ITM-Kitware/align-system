@@ -21,8 +21,8 @@ and run `run_align_system` directly.
 
 ## Optional backend dependencies
 
-Dependency groups in `pyproject.toml` provide the `openai`, `anthropic`,
-`langchain-agent`, and `llama-index-retriever` integrations. Include the
+Dependency groups in `pyproject.toml` provide the `openai`, `anthropic`, `kev`, `flide`,
+`systemone`, `langchain-agent`, and `llama-index-retriever` integrations. Include the
 required group when syncing and running, for example:
 
 ```bash

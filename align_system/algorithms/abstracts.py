@@ -26,6 +26,19 @@ class StructuredInferenceEngine(ABC):
         pass
 
 
+class DecisionInferenceEngine(ABC):
+    @abstractmethod
+    def decide(self,
+               prompts: Union[tuple[Any, list[dict]], list[tuple[Any, list[dict]]]]) -> Union[list[dict], list[list[dict]]]:
+        """Answer a (state, questions) pair or a list of pairs in input order.
+
+        Each question has a type and instructions. Choice criteria map option
+        keys to descriptions, while score criteria list levels from low to high.
+        Return one answer per question, grouped by state for batched prompts.
+        """
+        pass
+
+
 class ADMComponent(ABC):
     @abstractmethod
     def run(self, *args, **kwargs) -> Any:

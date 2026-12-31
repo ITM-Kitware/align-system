@@ -1,0 +1,7 @@
+_target_: align_system.algorithms.flide_inference_engine.FlideDecisionInferenceEngine
+
+model_name: ???
+revision: null
+device: auto
+model_kwargs:
+  dtype: bfloat16
